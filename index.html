@@ -1442,7 +1442,18 @@ opacity: 1;
 }
 
 .kb::before {
-  display: none;
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 5px;
+  border: 0;
+  border-radius: 3px 4px 2px 3px;
+  background: linear-gradient(180deg,#D9CBBE 0%,#A9998D 48%,#88776D 100%);
+  box-shadow: 0 1px 1px rgba(70,52,44,.16);
+  pointer-events: none;
 }
 
 .kb .key.w {
@@ -1532,19 +1543,53 @@ mix-blend-mode: soft-light;
 }
 
 .door-lettering {
-position: absolute;
-z-index: 2;
-left: 50%;
-top: 21%;
-transform: translateX(-50%);
-color: #62462F;
-font-family: var(--sans);
-font-size: clamp(11px,2.4vw,15px);
-font-weight: 400;
-letter-spacing: .09em;
-white-space: nowrap;
-text-align: center;
-text-shadow: 0 1px 0 rgba(255,246,228,.28);
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 18.5%;
+  width: clamp(190px,34vw,280px);
+  padding: 10px 16px 12px;
+  transform: translateX(-50%) rotate(-.6deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #65503E;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(180deg,#F6EBD7 0%,#EAD9BC 100%);
+  border: 1px solid rgba(111,79,52,.68);
+  border-radius: 3px 4px 3px 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 -2px 0 rgba(137,103,70,.12),
+    0 3px 7px rgba(83,57,35,.18);
+}
+.door-lettering::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(126,94,63,.28);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.door-sign-kicker {
+  position: relative;
+  font-family: var(--sans);
+  font-size: clamp(8px,1.25vw,10px);
+  font-weight: 500;
+  letter-spacing: .28em;
+  color: #8A7259;
+}
+.door-sign-name {
+  position: relative;
+  font-family: Georgia,'Times New Roman',serif;
+  font-size: clamp(18px,3.2vw,25px);
+  font-weight: 600;
+  letter-spacing: .035em;
+  line-height: 1.15;
+  color: #594431;
+  text-shadow: 0 1px 0 rgba(255,250,238,.55);
 }
 .door-frame {
 position: absolute;
@@ -1696,7 +1741,7 @@ text-shadow: 0 1px 6px rgba(250,248,235,.55);
 </defs></svg>
 
 <!-- ===== 玄關：霧紫色的門 ===== -->
-<section id="doorway" aria-label="玄關門鈴"><div class="door-bg" id="doorbg"></div><div class="door-veil"></div><div class="door-clear" id="doorclear"></div><span class="door-lettering">XX's Living Room</span><div class="fog-glow"></div><div class="door-frame"></div>
+<section id="doorway" aria-label="玄關門鈴"><div class="door-bg" id="doorbg"></div><div class="door-veil"></div><div class="door-clear" id="doorclear"></div><span class="door-lettering"><span class="door-sign-kicker">WELCOME</span><span class="door-sign-name">XX's Living Room</span></span><div class="fog-glow"></div><div class="door-frame"></div>
   <h1 class="sr">線上客廳</h1>
   <div class="kb-wrap"><div class="kb-status" id="status">彈三個音，門就會開</div><div class="kb" id="keys" role="group" aria-label="鋼琴鍵盤門鈴"><button class="key w" data-note="C4" data-label="Do" data-key="A" aria-label="Do"><span>Do</span></button><button class="key w" data-note="D4" data-label="Re" data-key="S" aria-label="Re"><span>Re</span></button><button class="key w" data-note="E4" data-label="Mi" data-key="D" aria-label="Mi"><span>Mi</span></button><button class="key w" data-note="F4" data-label="Fa" data-key="F" aria-label="Fa"><span>Fa</span></button><button class="key w" data-note="G4" data-label="Sol" data-key="G" aria-label="Sol"><span>Sol</span></button><button class="key w" data-note="A4" data-label="La" data-key="H" aria-label="La"><span>La</span></button><button class="key w" data-note="B4" data-label="Si" data-key="J" aria-label="Si"><span>Si</span></button><button class="key b" style="left:10.29%" data-note="C#4" data-label="Do#" data-key="W" aria-label="Do#"></button><button class="key b" style="left:24.57%" data-note="D#4" data-label="Re#" data-key="E" aria-label="Re#"></button><button class="key b" style="left:53.14%" data-note="F#4" data-label="Fa#" data-key="T" aria-label="Fa#"></button><button class="key b" style="left:67.43%" data-note="G#4" data-label="Sol#" data-key="Y" aria-label="Sol#"></button><button class="key b" style="left:81.71%" data-note="A#4" data-label="La#" data-key="U" aria-label="La#"></button></div></div>
   <div class="mat-actions"><button class="btn-skip" id="skip">悄悄走進去</button></div>
