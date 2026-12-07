@@ -944,14 +944,7 @@ display: none;
 }
 
 #doorway.opening .door-veil {
-position: absolute;
-inset: 0;
-background:
-  radial-gradient(ellipse at 48% 28%,rgba(255,255,255,.18),transparent 62%),
-  linear-gradient(145deg,rgba(255,255,255,.14),rgba(68,84,57,.08)),
-  linear-gradient(180deg,#B8C5A8 0%,#AAB99B 52%,#9BAE8C 100%);
-transition: opacity 1.8s ease;
-opacity: .96;
+  opacity: 0;
 }
 
 .door-clear {
@@ -1468,42 +1461,12 @@ background: #AAB99B;
 .door-veil {
 position: absolute;
 inset: 0;
-background: linear-gradient(180deg,rgba(190,174,220,.6),rgba(214,200,234,.52));
+background:
+  radial-gradient(ellipse at 48% 28%,rgba(255,255,255,.18),transparent 62%),
+  linear-gradient(145deg,rgba(255,255,255,.14),rgba(68,84,57,.08)),
+  linear-gradient(180deg,#B8C5A8 0%,#AAB99B 52%,#9BAE8C 100%);
 transition: opacity 1.8s ease;
-background-image: 
-    repeating-linear-gradient(90deg,
-    rgba(58,
-    36,
-    20,
-    0) 0,
-    rgba(58,
-    36,
-    20,
-    0) calc(25% - 3px),
-    rgba(58,
-    36,
-    20,
-    .5) calc(25% - 3px),
-    rgba(58,
-    36,
-    20,
-    .5) calc(25% - 1px),
-    rgba(255,
-    226,
-    180,
-    .2) calc(25% - 1px),
-    rgba(255,
-    226,
-    180,
-    .2) 25%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='640'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16 .006' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .12 0 0 0 0 .05 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='480' height='640' filter='url(%23g)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg,
-    #C29567,
-    #A97D52)
-  ;
-background-size: auto,480px 640px,auto;
-background-repeat: no-repeat,repeat,no-repeat;
-opacity: .95;
+opacity: .96;
 }
 
 .door-frame {
