@@ -1462,9 +1462,10 @@ background: #E8E0D4;
 position: absolute;
 inset: 0;
 z-index: 1;
+overflow: hidden;
 background:
-  radial-gradient(ellipse at 50% 22%,rgba(255,255,255,.34),transparent 58%),
-  linear-gradient(180deg,#EEE8DE 0%,#E8E0D4 100%);
+  repeating-linear-gradient(90deg,rgba(130,88,48,.055) 0 2px,transparent 2px 17%,rgba(255,255,255,.12) 17.2% 17.6%,transparent 18% 34%),
+  linear-gradient(180deg,#E9CFA8 0%,#E4C49A 48%,#DDBB8D 100%);
 transition: opacity 1.8s ease;
 opacity: .98;
 }
@@ -1472,35 +1473,27 @@ opacity: .98;
 .door-veil::before {
 content: "";
 position: absolute;
-left: 22%;
-top: 7%;
-width: 56%;
-height: 86%;
-border: 1px solid rgba(117,82,49,.28);
-border-radius: 3px 3px 0 0;
+inset: 0;
+pointer-events: none;
 background:
-  linear-gradient(90deg,rgba(111,73,39,.12),transparent 3%,rgba(255,255,255,.18) 7%,transparent 12%,rgba(121,79,42,.09) 18%,transparent 25%,rgba(255,255,255,.12) 33%,transparent 39%,rgba(116,75,39,.10) 47%,transparent 54%,rgba(255,255,255,.16) 63%,transparent 69%,rgba(119,78,41,.09) 78%,transparent 85%,rgba(255,255,255,.12) 92%,rgba(112,73,38,.08)),
-  repeating-linear-gradient(90deg,rgba(112,75,42,.10) 0 1px,transparent 1px 9px,rgba(255,255,255,.12) 10px,transparent 12px 20px),
-  linear-gradient(180deg,#E9CCA2 0%,#E2C092 48%,#D7B080 100%);
-box-shadow:
-  inset 5px 0 8px rgba(255,255,255,.22),
-  inset -6px 0 10px rgba(105,69,37,.10),
-  0 14px 30px rgba(85,63,43,.20);
+  repeating-linear-gradient(90deg,transparent 0 4%,rgba(119,78,42,.10) 4.1%,transparent 4.5% 11%,rgba(255,255,255,.16) 11.2%,transparent 11.8% 19%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 29px),
+  linear-gradient(90deg,rgba(111,73,39,.07),transparent 12%,rgba(255,255,255,.10) 50%,transparent 88%,rgba(111,73,39,.06));
+opacity: .9;
 }
 
 .door-veil::after {
 content: "";
 position: absolute;
-left: 22%;
-top: 7%;
-width: 56%;
-height: 86%;
-pointer-events: none;
-border-radius: 3px 3px 0 0;
-background:
-  radial-gradient(ellipse 3px 22px at 72% 57%,#B18A55 0%,#D9B77D 48%,rgba(107,75,42,.55) 75%,transparent 100%),
-  linear-gradient(90deg,transparent 0 71.5%,rgba(255,255,255,.34) 72%,transparent 72.7%);
-opacity: .9;
+right: 23%;
+top: 55%;
+width: 13px;
+height: 13px;
+border-radius: 50%;
+background: #A77C4D;
+box-shadow:
+  inset 2px 2px 2px rgba(255,255,255,.38),
+  0 1px 2px rgba(92,62,37,.18);
 }
 
 .door-lettering {
@@ -1523,7 +1516,9 @@ position: absolute;
 inset: 0;
 pointer-events: none;
 transition: opacity 1.6s ease;
-box-shadow: inset 0 0 110px 36px rgba(72,44,22,.58);
+box-shadow:
+  inset 0 0 0 8px rgba(119,82,47,.10),
+  inset 0 0 0 10px rgba(255,255,255,.12);
 }
 
 .kb-status {
