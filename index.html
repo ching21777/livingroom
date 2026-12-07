@@ -952,6 +952,8 @@ display: none;
   inset: 0;
   background-size: cover;
   background-position: center;
+  z-index: 2;
+  pointer-events: none;
   filter: blur(3px);
   transform: scale(1.02);
   transition: filter 1.8s ease,transform 1.8s ease;
@@ -1464,7 +1466,7 @@ inset: 0;
 z-index: 1;
 overflow: hidden;
 background:
-  repeating-linear-gradient(90deg,rgba(130,88,48,.055) 0 2px,transparent 2px 17%,rgba(255,255,255,.12) 17.2% 17.6%,transparent 18% 34%),
+  repeating-linear-gradient(90deg,rgba(130,88,48,.055) 0 2px,transparent 2px 17%,rgba(255,255,255,.06) 17.2% 17.6%,transparent 18% 34%),
   linear-gradient(180deg,#E9CFA8 0%,#E4C49A 48%,#DDBB8D 100%);
 transition: opacity 1.8s ease;
 opacity: .98;
@@ -1476,24 +1478,10 @@ position: absolute;
 inset: 0;
 pointer-events: none;
 background:
-  repeating-linear-gradient(90deg,transparent 0 4%,rgba(119,78,42,.10) 4.1%,transparent 4.5% 11%,rgba(255,255,255,.16) 11.2%,transparent 11.8% 19%),
-  repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 29px),
-  linear-gradient(90deg,rgba(111,73,39,.07),transparent 12%,rgba(255,255,255,.10) 50%,transparent 88%,rgba(111,73,39,.06));
-opacity: .9;
-}
-
-.door-veil::after {
-content: "";
-position: absolute;
-right: 23%;
-top: 55%;
-width: 13px;
-height: 13px;
-border-radius: 50%;
-background: #A77C4D;
-box-shadow:
-  inset 2px 2px 2px rgba(255,255,255,.38),
-  0 1px 2px rgba(92,62,37,.18);
+  repeating-linear-gradient(90deg,transparent 0 4%,rgba(119,78,42,.10) 4.1%,transparent 4.5% 11%,rgba(255,255,255,.08) 11.2%,transparent 11.8% 19%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 29px),
+  linear-gradient(90deg,rgba(111,73,39,.07),transparent 12%,rgba(255,255,255,.05) 50%,transparent 88%,rgba(111,73,39,.06));
+opacity: .65;
 }
 
 .door-lettering {
@@ -1661,7 +1649,7 @@ text-shadow: 0 1px 6px rgba(250,248,235,.55);
 </defs></svg>
 
 <!-- ===== 玄關：霧紫色的門 ===== -->
-<section id="doorway" aria-label="玄關門鈴"><div class="door-bg" id="doorbg"></div><div class="door-veil"><span class="door-lettering">XX's Living Room</span></div><div class="door-clear" id="doorclear"></div><div class="fog-glow"></div><div class="door-frame"></div>
+<section id="doorway" aria-label="玄關門鈴"><div class="door-bg" id="doorbg"></div><div class="door-veil"></div><div class="door-clear" id="doorclear"></div><span class="door-lettering">XX's Living Room</span><div class="fog-glow"></div><div class="door-frame"></div>
   <h1 class="sr">線上客廳</h1>
   <div class="kb-wrap"><div class="kb-status" id="status">彈三個音，門就會開</div><div class="kb" id="keys" role="group" aria-label="鋼琴鍵盤門鈴"><button class="key w" data-note="C4" data-label="Do" data-key="A" aria-label="Do"><span>Do</span></button><button class="key w" data-note="D4" data-label="Re" data-key="S" aria-label="Re"><span>Re</span></button><button class="key w" data-note="E4" data-label="Mi" data-key="D" aria-label="Mi"><span>Mi</span></button><button class="key w" data-note="F4" data-label="Fa" data-key="F" aria-label="Fa"><span>Fa</span></button><button class="key w" data-note="G4" data-label="Sol" data-key="G" aria-label="Sol"><span>Sol</span></button><button class="key w" data-note="A4" data-label="La" data-key="H" aria-label="La"><span>La</span></button><button class="key w" data-note="B4" data-label="Si" data-key="J" aria-label="Si"><span>Si</span></button><button class="key w" data-note="C5" data-label="Do'" data-key="K" aria-label="Do'"><span>Do'</span></button><button class="key b" style="left:9.00%" data-note="C#4" data-label="Do#" data-key="W" aria-label="Do#"></button><button class="key b" style="left:21.50%" data-note="D#4" data-label="Re#" data-key="E" aria-label="Re#"></button><button class="key b" style="left:46.50%" data-note="F#4" data-label="Fa#" data-key="T" aria-label="Fa#"></button><button class="key b" style="left:59.00%" data-note="G#4" data-label="Sol#" data-key="Y" aria-label="Sol#"></button><button class="key b" style="left:71.50%" data-note="A#4" data-label="La#" data-key="U" aria-label="La#"></button></div></div>
   <div class="mat-actions"><button class="btn-skip" id="skip">悄悄走進去</button></div>
