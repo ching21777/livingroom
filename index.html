@@ -1445,20 +1445,21 @@ transform: none;
 box-shadow: 0 4px 5px rgba(60,40,40,.35);
 }
 
-/* 迷你陶瓷鋼琴門鈴：奶油白釉面與立體琴鍵 */
+/* 迷你鋼琴門鈴：呼應客廳鋼琴的灰紫手繪木質 */
 .kb {
-  padding: 8px 9px 10px;
-  border: 1px solid rgba(154,125,91,.68);
-  border-radius: 17px 19px 13px 14px;
+  padding: 7px 8px 9px;
+  border: 1px solid rgba(104,86,105,.48);
+  border-radius: 8px 11px 7px 9px;
   background:
-    linear-gradient(115deg,rgba(255,255,255,.78),transparent 24% 72%,rgba(185,155,119,.18)),
-    linear-gradient(180deg,#F8F0DF 0%,#E9DCC5 58%,#DCC9AD 100%);
+    radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.42),transparent 48%),
+    linear-gradient(112deg,rgba(255,255,255,.12),transparent 42%,rgba(73,57,78,.08)),
+    linear-gradient(180deg,#C8BDCB 0%,#B5A8BB 62%,#A395AA 100%);
   box-shadow:
-    inset 0 2px 3px rgba(255,255,255,.95),
-    inset 0 -5px 8px rgba(151,117,81,.20),
-    0 3px 0 #C6AD8D,
-    0 8px 14px rgba(76,54,38,.24);
-  filter: drop-shadow(0 5px 7px rgba(80,55,40,.16));
+    inset 0 1px 2px rgba(255,255,255,.48),
+    inset 0 -3px 5px rgba(91,72,96,.12),
+    0 3px 0 rgba(126,108,133,.72),
+    0 7px 11px rgba(75,59,78,.18);
+  filter: drop-shadow(0 3px 5px rgba(75,59,78,.12));
 }
 
 .kb::before {
@@ -1466,62 +1467,62 @@ box-shadow: 0 4px 5px rgba(60,40,40,.35);
   right: 1.5%;
   top: -8px;
   height: 13px;
-  border: 1px solid rgba(166,137,103,.72);
-  border-bottom: 1px solid rgba(255,255,255,.7);
-  border-radius: 12px 13px 5px 5px;
+  border: 1px solid rgba(104,86,105,.42);
+  border-bottom: 1px solid rgba(255,255,255,.42);
+  border-radius: 7px 9px 3px 3px;
   background:
-    linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 38%,transparent 40%),
-    linear-gradient(100deg,#F7EEDC,#E8D9C1 55%,#F5EAD7);
-  box-shadow: 0 2px 3px rgba(119,88,57,.12);
+    linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.08) 48%,transparent 52%),
+    linear-gradient(100deg,#C9BECC 0%,#B4A7BA 56%,#C2B7C6 100%);
+  box-shadow: 0 2px 3px rgba(75,59,78,.10);
 }
 
 .kb .key.w {
   position: relative;
-  border: 1px solid rgba(177,153,122,.72);
-  border-top: 1px solid rgba(255,255,255,.95);
-  border-radius: 5px 5px 9px 9px;
+  border: 1px solid rgba(132,111,105,.52);
+  border-top: 1px solid rgba(255,255,255,.82);
+  border-radius: 3px 3px 6px 7px;
   background:
-    linear-gradient(105deg,rgba(255,255,255,.9),transparent 35%,rgba(191,166,132,.10)),
-    linear-gradient(180deg,#FFFCF2 0%,#F3EADB 78%,#E9DDCA 100%);
+    linear-gradient(105deg,rgba(255,255,255,.62),transparent 42%,rgba(190,169,146,.08)),
+    linear-gradient(180deg,#FFFCF2 0%,#F5EEDF 82%,#E9DECC 100%);
   box-shadow:
-    inset 0 1px 2px rgba(255,255,255,.95),
-    inset 0 -5px 0 rgba(190,164,128,.15),
-    0 2px 2px rgba(111,83,55,.16);
+    inset 0 1px 2px rgba(255,255,255,.82),
+    inset 0 -4px 0 rgba(173,148,120,.12),
+    0 1px 1px rgba(82,65,68,.12);
 }
 
 .kb .key.w:nth-child(even) {
-  border-radius: 5px 5px 10px 7px;
+  border-radius: 4px 3px 7px 5px;
 }
 
 .kb .key.w span {
-  color: #8A725B;
-  text-shadow: 0 1px 0 rgba(255,255,255,.8);
+  color: #887B82;
+  text-shadow: 0 1px 0 rgba(255,255,255,.72);
 }
 
 .kb .key.b {
   width: 8%;
-  border: 1px solid rgba(66,53,49,.85);
-  border-radius: 4px 4px 7px 7px;
+  border: 1px solid rgba(58,48,57,.82);
+  border-radius: 3px 3px 5px 6px;
   background:
-    linear-gradient(105deg,rgba(255,255,255,.2),transparent 40%),
-    linear-gradient(180deg,#65514B 0%,#40312F 75%,#302624 100%);
+    linear-gradient(105deg,rgba(255,255,255,.16),transparent 42%),
+    linear-gradient(180deg,#62535F 0%,#493B48 76%,#382D38 100%);
   box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.25),
-    0 3px 3px rgba(71,48,37,.32);
+    inset 0 1px 1px rgba(255,255,255,.18),
+    0 2px 3px rgba(59,45,57,.24);
 }
 
 .kb .key.w.active {
   filter: brightness(.94);
   box-shadow:
-    inset 0 3px 6px rgba(157,125,88,.22),
-    0 1px 1px rgba(111,83,55,.12);
+    inset 0 3px 6px rgba(157,125,111,.18),
+    0 1px 1px rgba(82,65,68,.10);
 }
 
 .kb .key.b.active {
-  filter: brightness(1.22);
+  filter: brightness(1.2);
   box-shadow:
-    inset 0 1px 2px rgba(255,255,255,.28),
-    0 2px 2px rgba(71,48,37,.25);
+    inset 0 1px 2px rgba(255,255,255,.2),
+    0 1px 2px rgba(59,45,57,.2);
 }
 
 
@@ -1546,8 +1547,10 @@ inset: 0;
 z-index: 1;
 overflow: hidden;
 background:
-  repeating-linear-gradient(90deg,rgba(130,88,48,.055) 0 2px,transparent 2px 17%,rgba(255,255,255,.06) 17.2% 17.6%,transparent 18% 34%),
-  linear-gradient(180deg,#E9CFA8 0%,#E4C49A 48%,#DDBB8D 100%);
+  radial-gradient(ellipse at 22% 18%,rgba(255,248,229,.34) 0%,rgba(255,248,229,0) 48%),
+  radial-gradient(ellipse at 78% 76%,rgba(145,105,69,.09) 0%,rgba(145,105,69,0) 52%),
+  repeating-linear-gradient(90deg,rgba(135,94,57,.035) 0 1px,transparent 1px 18%,rgba(255,255,255,.045) 18.2% 18.6%,transparent 19% 35%),
+  linear-gradient(180deg,#EAD7BB 0%,#E4CBA8 48%,#DFC29B 100%);
 transition: opacity 1.8s ease;
 opacity: .98;
 }
@@ -1558,10 +1561,21 @@ position: absolute;
 inset: 0;
 pointer-events: none;
 background:
-  repeating-linear-gradient(90deg,transparent 0 4%,rgba(119,78,42,.10) 4.1%,transparent 4.5% 11%,rgba(255,255,255,.08) 11.2%,transparent 11.8% 19%),
-  repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 29px),
-  linear-gradient(90deg,rgba(111,73,39,.07),transparent 12%,rgba(255,255,255,.05) 50%,transparent 88%,rgba(111,73,39,.06));
-opacity: .65;
+  linear-gradient(90deg,rgba(126,88,55,.075),transparent 13%,rgba(255,255,255,.10) 49%,transparent 86%,rgba(126,88,55,.055)),
+  repeating-linear-gradient(90deg,transparent 0 7%,rgba(126,88,55,.045) 7.1%,transparent 7.6% 17%,rgba(255,255,255,.065) 17.2%,transparent 18% 29%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 23px);
+opacity: .72;
+}
+
+.door-veil::after {
+content: "";
+position: absolute;
+inset: 0;
+pointer-events: none;
+background:
+  radial-gradient(ellipse at 50% 42%,rgba(255,250,237,.16),transparent 68%),
+  linear-gradient(180deg,rgba(255,255,255,.08),transparent 28%,rgba(112,77,48,.045));
+mix-blend-mode: soft-light;
 }
 
 .door-lettering {
