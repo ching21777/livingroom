@@ -1823,7 +1823,11 @@ function guide(){
   document.getElementById('arR').classList.toggle('move',mode==='again'||next==='piano');
 }
 /* 相片牆輪播：把照片放進 PHOTOS，例如 {src:'data:image/webp;base64,...',cap:'第一場'} */
-const PHOTOS=[];
+const PHOTOS=[
+  {src:'images/flow/01.jpg',cap:''},
+  {src:'images/flow/02.jpg',cap:''},
+  {src:'images/flow/03.jpg',cap:''}
+];
 let carT;
 function initCar(){
   clearInterval(carT);const ct=document.getElementById('ct');if(!ct)return;
