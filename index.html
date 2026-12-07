@@ -1429,42 +1429,20 @@ background-color: #2F2429;
 opacity: 1;
 }
 
-.kb .key.w.active {
-background: linear-gradient(#FFFBEF,#F6EEDB);
-background-color: #F6EEDB;
-filter: brightness(.9);
-transform: none;
-box-shadow: inset 0 5px 9px rgba(120,90,60,.25);
-}
 
-.kb .key.b.active {
-background: linear-gradient(#4B3C42,#2F2429);
-background-color: #2F2429;
-filter: brightness(1.7);
-transform: none;
-box-shadow: 0 4px 5px rgba(60,40,40,.35);
-}
 
-/* 迷你鋼琴門鈴：霧紫手繪漆木，減少塑膠感與亮面特效 */
+/* 迷你鋼琴門鈴：移除包覆外框，讓琴鍵直接呈現 */
 .kb {
-  padding: 7px 8px 9px;
-  border: 1.5px solid #887873;
-  border-radius: 11px 8px 10px 7px;
-  background: #B9AAA6;
-  box-shadow: 0 3px 0 #9D8D88, 0 5px 8px rgba(73,55,50,.14);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   filter: none;
 }
 
 .kb::before {
-  left: 1.5%;
-  right: 1.5%;
-  top: -8px;
-  height: 13px;
-  border: 1px solid #8E7E79;
-  border-bottom: 1px solid #D6C9C1;
-  border-radius: 9px 7px 3px 3px;
-  background: #C8BAB4;
-  box-shadow: 0 1px 2px rgba(73,55,66,.10);
+  display: none;
 }
 
 .kb .key.w {
@@ -1493,14 +1471,12 @@ box-shadow: 0 4px 5px rgba(60,40,40,.35);
   box-shadow: 0 2px 2px rgba(59,45,57,.22);
 }
 
-.kb .key.w.active {
-  filter: brightness(.94);
-  box-shadow: inset 0 3px 5px rgba(157,125,111,.18);
-}
-
+/* 所有琴鍵共用同一種按壓回饋：只改變明暗並輕微下沉 */
+.kb .key.w.active,
 .kb .key.b.active {
-  filter: brightness(1.2);
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.16);
+  filter: brightness(.9);
+  transform: translateY(2px);
+  box-shadow: none;
 }
 
 
