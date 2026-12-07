@@ -944,7 +944,14 @@ display: none;
 }
 
 #doorway.opening .door-veil {
-  opacity: 0;
+position: absolute;
+inset: 0;
+background:
+  radial-gradient(ellipse at 48% 28%,rgba(255,255,255,.18),transparent 62%),
+  linear-gradient(145deg,rgba(255,255,255,.14),rgba(68,84,57,.08)),
+  linear-gradient(180deg,#B8C5A8 0%,#AAB99B 52%,#9BAE8C 100%);
+transition: opacity 1.8s ease;
+opacity: .96;
 }
 
 .door-clear {
@@ -992,7 +999,11 @@ display: none;
 }
 
 #doorway.opening .door-frame {
-  opacity: 0;
+position: absolute;
+inset: 0;
+pointer-events: none;
+transition: opacity 1.6s ease;
+box-shadow: inset 0 0 88px 22px rgba(66,78,57,.20);
 }
 
 .kb-wrap {
@@ -1451,7 +1462,7 @@ justify-content: center;
 gap: 10px;
 padding: 16px;
 transition: --lit .8s ease;
-background: #CDB08C;
+background: #AAB99B;
 }
 
 .door-veil {
@@ -1509,8 +1520,8 @@ font-size: clamp(14px,3.6vw,17px);
 text-align: center;
 margin-bottom: 18px;
 min-height: 24px;
-color: #FFF3D9;
-text-shadow: 0 1px 8px rgba(50,30,14,.9),0 0 3px rgba(50,30,14,.7);
+color: #4E5948;
+text-shadow: 0 1px 8px rgba(250,248,235,.5),0 0 3px rgba(250,248,235,.35);
 }
 
 .btn-skip {
@@ -1522,8 +1533,8 @@ text-decoration: underline;
 text-underline-offset: 3px;
 cursor: pointer;
 padding: 4px 8px;
-color: #F6E7C8;
-text-shadow: 0 1px 6px rgba(50,30,14,.9);
+color: #59664F;
+text-shadow: 0 1px 6px rgba(250,248,235,.55);
 }
 
 .note:not(.invite) .n-close {
