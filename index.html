@@ -958,12 +958,12 @@ display: none;
   transform: scale(1.02);
   transition: filter 1.8s ease,transform 1.8s ease;
   -webkit-mask-image: 
-    radial-gradient(ellipse calc(16% + var(--lit)*45%) calc(22% + var(--lit)*55%) at 50% 36%,
+    radial-gradient(ellipse calc(16% + var(--lit)*45%) calc(22% + var(--lit)*55%) at 65% 36%,
     #000 42%,
     transparent 100%)
   ;
   mask-image: 
-    radial-gradient(ellipse calc(16% + var(--lit)*45%) calc(22% + var(--lit)*55%) at 50% 36%,
+    radial-gradient(ellipse calc(16% + var(--lit)*45%) calc(22% + var(--lit)*55%) at 65% 36%,
     #000 42%,
     transparent 100%)
   ;
@@ -1565,6 +1565,12 @@ mix-blend-mode: soft-light;
     inset 0 -2px 0 rgba(137,103,70,.12),
     0 3px 7px rgba(83,57,35,.18);
 }
+#doorway.has-played .door-lettering {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%,-6px) rotate(-.6deg);
+  transition: opacity .45s ease,transform .45s ease,visibility 0s .45s;
+}
 .door-lettering::before {
   content: "";
   position: absolute;
@@ -1792,6 +1798,7 @@ function hit(k){
   tone(F[k.dataset.note]);k.classList.add('active');setTimeout(()=>k.classList.remove('active'),180);
   played.push(k.dataset.label);
   const n=Math.min(played.length,3);
+  if(n===1)door.classList.add('has-played');
   scene.style.setProperty('--lit',n/3*.8);
   status.textContent=['門縫裡，好像漏出了一點光……','光越來越亮了——再一個音','……門，輕輕地開了'][n-1];
   if(played.length>=3)setTimeout(()=>enter(played.slice(-4).join(' · ')),500);
@@ -1805,6 +1812,7 @@ addEventListener('keydown',e=>{
 document.getElementById('skip').onclick=()=>enter('悄悄走進來');
 document.getElementById('reopen').onclick=()=>{
   entered=false;played.length=0;scene.style.setProperty('--lit',0);
+  door.classList.remove('has-played');
   status.textContent='彈三個音，門就會開';
   clearTimeout(enterT);living.classList.remove('show');door.classList.remove('opening');door.classList.remove('keys-out');document.getElementById('welcome').classList.remove('play');
 };
