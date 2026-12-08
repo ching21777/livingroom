@@ -755,7 +755,7 @@ z-index: 4;
 }
 
 .welcome.play {
-  animation: wel 4.2s ease 2.1s forwards;
+  animation: wel 2.5s ease 0.5s forwards;
 }
 
 @keyframes wel {
@@ -1631,8 +1631,14 @@ text-shadow: 0 1px 6px rgba(250,248,235,.55);
 .car-f {
   background: #fff;
   padding: 8px;
-  aspect-ratio: 4/3;
+  aspect-ratio: 3/2;
   box-shadow: 0 0 0 1px rgba(70,60,60,.1),0 6px 16px rgba(60,50,50,.15);
+}
+
+@media (max-width: 600px) {
+  .car-f {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .car-f img {
@@ -1806,7 +1812,7 @@ text-shadow: 0 1px 6px rgba(250,248,235,.55);
   </div>
   <button class="arrow l" id="arL" aria-label="向左滑動"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M17 6L6 20L17 34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arrow r" id="arR" aria-label="向右滑動"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M7 6L18 20L7 34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="back" id="reopen">‹ 回玄關</button>
 </main>
-<div class="welcome" id="welcome">歡迎來到客廳</div>
+<div class="welcome" id="welcome">哈囉！初次見面</div>
 
 <div class="backdrop" id="bd" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="note"><div class="n-top"><div><div class="n-kick" id="mk"></div><h3 class="n-title" id="mt"></h3></div><button class="n-close" id="mc" aria-label="關閉">×</button></div><div class="n-body" id="mb"></div></div>
@@ -1878,7 +1884,7 @@ document.getElementById('reopen').onclick=()=>{
 living.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&living.scrollWidth>living.clientWidth){living.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
 let visited=false;
 function centerV(){living.scrollTop=(living.scrollHeight-living.clientHeight)/2;}
-function playWelcome(){const w=document.getElementById('welcome');w.textContent=visited?'歡迎回到客廳':'歡迎來到客廳';visited=true;w.classList.remove('play');void w.offsetWidth;w.classList.add('play');}
+function playWelcome(){const w=document.getElementById('welcome');w.textContent=visited?'忘了帶走什麼呀？':'哈囉！初次見面';visited=true;w.classList.remove('play');void w.offsetWidth;w.classList.add('play');}
 addEventListener('resize',centerV);
 function updArrows(){const m=living.scrollWidth-living.clientWidth,L=document.getElementById('arL'),R=document.getElementById('arR');
   L.classList.toggle('on',m>8&&living.scrollLeft>12);R.classList.toggle('on',m>8&&living.scrollLeft<m-12);}
