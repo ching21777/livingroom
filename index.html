@@ -1476,10 +1476,10 @@ position: absolute;
 inset: 0;
 z-index: 1;
 overflow: hidden;
-/* 恢復原本清楚可辨識的直向木紋 */
+/* 溫暖蜂蜜棕底色：保留整片門面的原有結構 */
 background:
-  repeating-linear-gradient(90deg,rgba(130,88,48,.055) 0 2px,transparent 2px 17%,rgba(255,255,255,.06) 17.2% 17.6%,transparent 18% 34%),
-  linear-gradient(180deg,#E9CFA8 0%,#E4C49A 48%,#DDBB8D 100%);
+  linear-gradient(90deg,rgba(111,72,39,.10),transparent 13%,rgba(255,246,224,.13) 49%,transparent 87%,rgba(111,72,39,.08)),
+  linear-gradient(180deg,#E5C49A 0%,#DDB88A 48%,#D3AC7D 100%);
 transition: opacity 1.8s ease;
 opacity: .98;
 }
@@ -1489,11 +1489,30 @@ content: "";
 position: absolute;
 inset: 0;
 pointer-events: none;
+/* 不規則長木紋：降低重複條紋感，加入深淺不同的細長木理 */
 background:
-  linear-gradient(90deg,rgba(126,88,55,.075),transparent 13%,rgba(255,255,255,.10) 49%,transparent 86%,rgba(126,88,55,.055)),
-  repeating-linear-gradient(90deg,transparent 0 7%,rgba(126,88,55,.045) 7.1%,transparent 7.6% 17%,rgba(255,255,255,.065) 17.2%,transparent 18% 29%),
-  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 23px);
-opacity: .72;
+  linear-gradient(90deg,
+    transparent 0 4.5%,rgba(112,72,39,.10) 4.8%,transparent 5.5% 11.8%,
+    rgba(255,246,224,.13) 12.2%,transparent 13% 20.5%,
+    rgba(119,78,44,.075) 21%,transparent 22.1% 31.5%,
+    rgba(255,248,231,.10) 32%,transparent 33% 43.5%,
+    rgba(111,70,38,.09) 44%,transparent 45.2% 57.5%,
+    rgba(255,247,226,.12) 58%,transparent 59.2% 69.5%,
+    rgba(111,70,38,.075) 70%,transparent 71.2% 82.5%,
+    rgba(255,248,231,.11) 83%,transparent 84.2% 94%,
+    rgba(111,70,38,.08) 95%,transparent 96%),
+  repeating-linear-gradient(90deg,
+    transparent 0 37px,
+    rgba(111,72,39,.045) 38px,
+    transparent 40px 83px),
+  repeating-linear-gradient(90deg,
+    transparent 0 19px,
+    rgba(255,249,235,.055) 20px,
+    transparent 22px 61px),
+  radial-gradient(ellipse at 28% 34%,rgba(116,73,39,.10),transparent 23%),
+  radial-gradient(ellipse at 74% 68%,rgba(116,73,39,.075),transparent 26%);
+opacity: .82;
+filter: url(#wc);
 }
 
 .door-veil::after {
@@ -1501,9 +1520,11 @@ content: "";
 position: absolute;
 inset: 0;
 pointer-events: none;
+/* 柔和水彩洗色與木板明暗，避免塑膠般的平滑漸層 */
 background:
-  radial-gradient(ellipse at 50% 42%,rgba(255,250,237,.16),transparent 68%),
-  linear-gradient(180deg,rgba(255,255,255,.08),transparent 28%,rgba(112,77,48,.045));
+  radial-gradient(ellipse at 50% 40%,rgba(255,250,237,.20),transparent 66%),
+  linear-gradient(180deg,rgba(255,255,255,.10),transparent 26%,rgba(103,66,37,.075)),
+  repeating-linear-gradient(0deg,rgba(255,250,237,.025) 0 1px,transparent 1px 29px);
 mix-blend-mode: soft-light;
 }
 
