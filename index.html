@@ -597,8 +597,7 @@ padding: 0;
   position: relative;
   width: 100%;
   height: 100%;
-  display: block;
-  overflow: visible;
+  display: block;  overflow: visible;
   filter: drop-shadow(0 3px 4px rgba(70,50,60,.3));
   animation: tap 1.8s ease-in-out infinite;
 }
@@ -1198,7 +1197,6 @@ border-radius: 0;
   position: relative;
   z-index: 1;
 }
-
 .inv-lead {
   font-family: 'Noto Serif TC',serif;
   font-size: 14.5px !important;
@@ -1704,6 +1702,83 @@ text-shadow: 0 1px 6px rgba(250,248,235,.55);
 .car-dots i.on {
   background: #B5A072;
 }
+
+/*===== 彈窗共用行為：依內容自適應 =====*/
+.note {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.note .n-top {
+  flex-shrink: 0;
+}
+
+.note .n-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.note .n-body::-webkit-scrollbar {
+  display: none;
+}
+
+.note.invite {
+  animation: fadeIn .35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width:640px) {
+  .backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .note {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100vh - 12px);
+    max-height: calc(100dvh - 12px);
+    border-radius: 16px 16px 0 0;
+    padding-bottom: calc(26px + env(safe-area-inset-bottom,0px));
+    transform: none;
+    animation: rise .3s ease;
+  }
+
+  .backdrop.invite-open {
+    align-items: center;
+    padding: 16px;
+  }
+
+  .backdrop.invite-open .note.invite {
+    width: 100%;
+    max-width: 500px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    border-radius: 8px;
+    padding-bottom: 34px;
+    animation: fadeIn .35s ease;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1851,9 +1926,9 @@ const M={
  invite:{k:'INVITATION',t:'留一個沙發上的位置給你',h:`<div class="inv-orn" aria-hidden="true"><span></span><i></i><span></span></div><p class="inv-lead">下一場分享小聚正在醞釀中。<br/>無論你想帶著故事或作品來分享，還是只想安靜坐下來聽聽別人的日常，這裡都替你留了一個舒適的座位。</p><div class="inv-meta"><div><b>時間</b><span>12月的平日下午</span></div><div><b>地點</b><span>台中市南屯區</span></div></div><p class="inv-small">報名後提供確切地點，會用輕鬆的方式通知你。</p><div class="cta"><a class="btn-inv" href="#" id="reg">我有興趣</a></div><p class="hint-note" id="hn">（還沒想好下一步怎麼做 :P 請直接私訊給我喔～）</p>`}
 };
 const bd=document.getElementById('bd'),mk=document.getElementById('mk'),mt=document.getElementById('mt'),mb=document.getElementById('mb');
-function closeM(){bd.classList.remove('open');clearInterval(carT);}
+function closeM(){bd.classList.remove('open','invite-open');clearInterval(carT);}
 document.querySelectorAll('.spot').forEach(b=>b.addEventListener('click',()=>{
-  const d=M[b.dataset.m];clicked.add(b.dataset.m);try{localStorage.setItem('living_clicked',JSON.stringify([...clicked]));}catch(e){}guide();document.querySelector('.note').classList.toggle('invite',b.dataset.m==='invite');mk.textContent=d.k;mt.textContent=d.t;mb.innerHTML=d.h;bd.classList.add('open');initCar();
+  const d=M[b.dataset.m];clicked.add(b.dataset.m);try{localStorage.setItem('living_clicked',JSON.stringify([...clicked]));}catch(e){}guide();document.querySelector('.note').classList.toggle('invite',b.dataset.m==='invite');bd.classList.toggle('invite-open',b.dataset.m==='invite');mk.textContent=d.k;mt.textContent=d.t;mb.innerHTML=d.h;bd.classList.add('open');initCar();
   const r=document.getElementById('reg');if(r)r.onclick=e=>{e.preventDefault();document.getElementById('hn').style.display='block';};
 }));
 document.getElementById('mc').onclick=closeM;
