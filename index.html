@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>線上客廳｜Follow Your Heart</title>
+<title>有生之室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet" />
@@ -1731,9 +1731,9 @@ text-shadow: 0 1px 6px rgba(250,248,235,.55);
 </defs></svg>
 
 <!-- ===== 玄關：霧紫色的門 ===== -->
-<section id="doorway" aria-label="玄關門鈴"><div class="door-bg" id="doorbg"></div><div class="door-veil"></div><div class="door-clear" id="doorclear"></div><span class="door-lettering"><span class="door-sign-kicker">WELCOME</span><span class="door-sign-name">Heart Room</span></span><div class="fog-glow"></div><div class="door-frame"></div>
+<section id="doorway" aria-label="玄關門鈴"><div class="door-bg" id="doorbg"></div><div class="door-veil"></div><div class="door-clear" id="doorclear"></div><span class="door-lettering"><span class="door-sign-kicker">WELCOME</span><span class="door-sign-name">Living Room</span></span><div class="fog-glow"></div><div class="door-frame"></div>
   <h1 class="sr">線上客廳</h1>
-  <div class="kb-wrap"><div class="kb-status" id="status">隨意彈三個音，門就會開</div><div class="kb" id="keys" role="group" aria-label="鋼琴鍵盤門鈴"><button class="key w" data-note="C4" data-label="Do" data-key="A" aria-label="Do"><span>Do</span></button><button class="key w" data-note="D4" data-label="Re" data-key="S" aria-label="Re"><span>Re</span></button><button class="key w" data-note="E4" data-label="Mi" data-key="D" aria-label="Mi"><span>Mi</span></button><button class="key w" data-note="F4" data-label="Fa" data-key="F" aria-label="Fa"><span>Fa</span></button><button class="key w" data-note="G4" data-label="Sol" data-key="G" aria-label="Sol"><span>Sol</span></button><button class="key w" data-note="A4" data-label="La" data-key="H" aria-label="La"><span>La</span></button><button class="key w" data-note="B4" data-label="Si" data-key="J" aria-label="Si"><span>Si</span></button><button class="key b" style="left:10.29%" data-note="C#4" data-label="Do#" data-key="W" aria-label="Do#"></button><button class="key b" style="left:24.57%" data-note="D#4" data-label="Re#" data-key="E" aria-label="Re#"></button><button class="key b" style="left:53.14%" data-note="F#4" data-label="Fa#" data-key="T" aria-label="Fa#"></button><button class="key b" style="left:67.43%" data-note="G#4" data-label="Sol#" data-key="Y" aria-label="Sol#"></button><button class="key b" style="left:81.71%" data-note="A#4" data-label="La#" data-key="U" aria-label="La#"></button></div></div>
+  <div class="kb-wrap"><div class="kb-status" id="status">隨意彈三個音，讓人知道你來了</div><div class="kb" id="keys" role="group" aria-label="鋼琴鍵盤門鈴"><button class="key w" data-note="C4" data-label="Do" data-key="A" aria-label="Do"><span>Do</span></button><button class="key w" data-note="D4" data-label="Re" data-key="S" aria-label="Re"><span>Re</span></button><button class="key w" data-note="E4" data-label="Mi" data-key="D" aria-label="Mi"><span>Mi</span></button><button class="key w" data-note="F4" data-label="Fa" data-key="F" aria-label="Fa"><span>Fa</span></button><button class="key w" data-note="G4" data-label="Sol" data-key="G" aria-label="Sol"><span>Sol</span></button><button class="key w" data-note="A4" data-label="La" data-key="H" aria-label="La"><span>La</span></button><button class="key w" data-note="B4" data-label="Si" data-key="J" aria-label="Si"><span>Si</span></button><button class="key b" style="left:10.29%" data-note="C#4" data-label="Do#" data-key="W" aria-label="Do#"></button><button class="key b" style="left:24.57%" data-note="D#4" data-label="Re#" data-key="E" aria-label="Re#"></button><button class="key b" style="left:53.14%" data-note="F#4" data-label="Fa#" data-key="T" aria-label="Fa#"></button><button class="key b" style="left:67.43%" data-note="G#4" data-label="Sol#" data-key="Y" aria-label="Sol#"></button><button class="key b" style="left:81.71%" data-note="A#4" data-label="La#" data-key="U" aria-label="La#"></button></div></div>
   <div class="mat-actions"><button class="btn-skip" id="skip">悄悄走進去</button></div>
 </section>
 
@@ -1784,7 +1784,7 @@ function hit(k){
   const n=Math.min(played.length,3);
   if(n===1)door.classList.add('has-played');
   scene.style.setProperty('--lit',n/3*.8);
-  status.textContent=['門縫裡，透出一絲光線……','越來越明亮了，再彈一個音吧','……門，輕輕地開了'][n-1];
+  status.textContent=['門縫間，透出一絲光線……','越來越明亮了，再彈一個音吧','……門，輕輕地開了'][n-1];
   if(played.length>=3)setTimeout(()=>enter(played.slice(-4).join(' · ')),500);
 }
 keys.forEach(k=>k.addEventListener('click',()=>hit(k)));
@@ -1793,11 +1793,11 @@ addEventListener('keydown',e=>{
   if(entered)return;
   const k=keys.find(x=>x.dataset.key.toLowerCase()===e.key.toLowerCase());if(k)hit(k);
 });
-document.getElementById('skip').onclick=()=>enter('悄悄走進來');
+document.getElementById('skip').onclick=()=>enter('悄悄走進去');
 document.getElementById('reopen').onclick=()=>{
   entered=false;played.length=0;scene.style.setProperty('--lit',0);
   door.classList.remove('has-played');
-  status.textContent='隨意彈三個音，門就會開';
+  status.textContent='隨意彈三個音，讓人知道你來了';
   clearTimeout(enterT);living.classList.remove('show');door.classList.remove('opening');door.classList.remove('keys-out');document.getElementById('welcome').classList.remove('play');
 };
 
@@ -1824,9 +1824,9 @@ function guide(){
 }
 /* 相片牆輪播：把照片放進 PHOTOS，例如 {src:'data:image/webp;base64,...',cap:'第一場'} */
 const PHOTOS=[
-  {src:'images/flow/01.jpg',cap:''},
-  {src:'images/flow/02.jpg',cap:''},
-  {src:'images/flow/03.jpg',cap:''}
+  {src:'images/flow/02.jpg',cap:'我分享彈鋼琴的快樂與自信'},
+  {src:'images/flow/03.jpg',cap:'巧手藝術家分享鉤織娃娃創作'},
+  {src:'images/flow/04.jpg',cap:'隨筆作家分享日常裡的細膩書寫'}
 ];
 let carT;
 function initCar(){
@@ -1846,10 +1846,10 @@ function initCar(){
   if(!one)carT=setInterval(()=>go(1),4200);
 }
 const M={
- welcome:{k:'STORY 01 · 茶几上的開場',t:'為什麼想做這間「線上客廳」？',h:`<p>比起制式的履歷或活動報名頁，我更喜歡把一場聚會想成「找幾個合得來的朋友來家裡坐坐」。桌上放著茶和點心，不用急著表現，聊到哪裡算哪裡。</p><p>這座線上客廳沒有複雜的商業流程，只留幾個想跟你分享的片段。你挑有興趣的點開看看就好。</p>`},
- flow:{k:'STORY 02 · 相片牆回顧',t:'順著心流：一場跨領域的輕鬆交流',h:`<div class="car"><div class="car-track" id="ct"></div><button class="car-b l" id="cl" aria-label="上一張">‹</button><button class="car-b r" id="cr" aria-label="下一張">›</button><div class="car-dots" id="cd"></div></div><p>那場分享會沒有硬性的講課框架，而是讓不同領域的朋友帶著各自正在走的路、卡住的時刻或喜歡的創作來交換視角。</p><div class="quote">「有時候聽別人把自己的日常說出來，就像在客廳裡聽見一句剛好的回聲，原本緊繃的地方就鬆開了。」</div><p>後來做的海報與票卡，也是想延續這種不趕時間、留一點空白的溫柔空氣。</p>`},
- piano:{k:'STORY 03 · 琴角小記',t:'客廳角落的鋼琴與日常節奏',h:`<p>我喜歡在生活裡留一塊不用交成績單的角落——彈喜歡的曲子、記下零碎的想法，或是單純讓思緒慢下來。</p><p>這間客廳也一樣：不追求塞滿資訊，而是希望每次有人推開門，都能感覺像回到熟悉的地方。</p>`},
- invite:{k:'INVITATION',t:'留一個沙發上的位置給你',h:`<div class="inv-orn" aria-hidden="true"><span></span><i></i><span></span></div><p class="inv-lead">下一場小型聚會正在醞釀中。<br/>如果你也喜歡安靜而真誠的交流，想一起坐下來聊聊生活與創作，歡迎留下你的報名意願。</p><div class="inv-meta"><div><b>時間</b><span>12月平日下午</span></div><div><b>地點</b><span>待定</span></div></div><p class="inv-small">確定後，會用輕鬆的方式通知你。</p><div class="cta"><a class="btn-inv" href="#" id="reg">我想參加</a></div><p class="hint-note" id="hn">這裡可以換成你的 Google 表單連結。</p>`}
+ welcome:{k:'STORY 01 · 茶几上的開場',t:'不擅言詞的我想說...',h:`<p>會來到這裡的人，都是什麼樣的人呢？我猜，一定也有跟我一樣不喜歡自我介紹、卻喜歡聽故事的人吧。</p><p>桌上放著剛泡好的熱茶和幾塊點心，想待多久都可以，挑有興趣的角落慢慢看就好。</p>`},
+ flow:{k:'STORY 02 · 相片牆回顧',t:'那天，我們順著心流...',h:`<div class="car"><div class="car-track" id="ct"></div><button class="car-b l" id="cl" aria-label="上一張">‹</button><button class="car-b r" id="cr" aria-label="下一張">›</button><div class="car-dots" id="cd"></div></div><p>某個午後，喜歡彈琴、寫文章、鉤針編織的朋友們湊在一起，有人說著故事、有人安靜聆聽，台上與台下的身影都在發光。</p><div class="quote">「用作品說話，用眼神溝通，在場的人自然會懂。」</div><p>難以言傳的部分，只能先看看照片了。</p>`},
+ piano:{k:'STORY 03 · 琴角小記',t:'被你發現這個角落了',h:`<p>這裡沒什麼，只有我夢想中的鋼琴。真實琴弦與木頭共鳴的聲音就是好聽，她正彈奏著自己創作的歌曲。</p><p>對了，你剛才在玄關彈的那三個音是什麼呀？</p>`},
+ invite:{k:'INVITATION',t:'留一個沙發上的位置給你',h:`<div class="inv-orn" aria-hidden="true"><span></span><i></i><span></span></div><p class="inv-lead">下一場分享小聚正在醞釀中。<br/>無論你想帶著故事或作品來分享，還是只想安靜坐下來聽聽別人的日常，這裡都替你留了一個舒適的座位。</p><div class="inv-meta"><div><b>時間</b><span>12月的平日下午</span></div><div><b>地點</b><span>台中市南屯區</span></div></div><p class="inv-small">報名後提供確切地點，會用輕鬆的方式通知你。</p><div class="cta"><a class="btn-inv" href="#" id="reg">我有興趣</a></div><p class="hint-note" id="hn">（還沒想好下一步怎麼做 :P 請直接私訊給我喔～）</p>`}
 };
 const bd=document.getElementById('bd'),mk=document.getElementById('mk'),mt=document.getElementById('mt'),mb=document.getElementById('mb');
 function closeM(){bd.classList.remove('open');clearInterval(carT);}
