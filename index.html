@@ -1884,7 +1884,21 @@ document.getElementById('reopen').onclick=()=>{
 living.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&living.scrollWidth>living.clientWidth){living.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
 let visited=false;
 function centerV(){living.scrollTop=(living.scrollHeight-living.clientHeight)/2;}
-function playWelcome(){const w=document.getElementById('welcome');w.textContent=visited?'忘了帶走什麼呀？':'哈囉！初次見面';visited=true;w.classList.remove('play');void w.offsetWidth;w.classList.add('play');}
+function playWelcome(){
+  const w=document.getElementById('welcome');
+  const allExplored=['welcome','flow','piano','invite'].every(k=>clicked.has(k));
+  if(mode==='first'){
+    w.textContent='哈囉！初次見面';
+  }else if(allExplored){
+    w.textContent='老朋友！這裡你都看完了。';
+  }else{
+    w.textContent='忘了帶走什麼呀？';
+  }
+  visited=true;
+  w.classList.remove('play');
+  void w.offsetWidth;
+  w.classList.add('play');
+}
 addEventListener('resize',centerV);
 function updArrows(){const m=living.scrollWidth-living.clientWidth,L=document.getElementById('arL'),R=document.getElementById('arR');
   L.classList.toggle('on',m>8&&living.scrollLeft>12);R.classList.toggle('on',m>8&&living.scrollLeft<m-12);}
