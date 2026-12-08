@@ -752,6 +752,7 @@ right: 0;
 bottom: calc(10px + env(safe-area-inset-bottom,0px));
 display: flex;
 justify-content: center;
+z-index: 4;
 }
 
 .welcome.play {
@@ -1757,7 +1758,23 @@ let enterT;function enter(txt){
   const s=txt||(played.length?played.slice(-4).join(' · '):'Mi · Sol · La');
   try{localStorage.setItem(SK,s);}catch(e){}
   last.textContent='上一位訪客：'+s;
-  door.classList.add('keys-out');enterT=setTimeout(()=>{scene.style.setProperty('--lit',1.7);door.classList.add('opening');living.classList.add('show');living.scrollLeft=(living.scrollWidth-living.clientWidth)/2;centerV();setTimeout(updArrows,150);mode=visits===0?'first':'again';visits++;try{localStorage.setItem('living_visits',visits);}catch(e){}guide();playWelcome();},750);
+
+  door.classList.add('keys-out');
+
+  enterT=setTimeout(()=>{
+    door.classList.add('has-played');
+    scene.style.setProperty('--lit',1.7);
+    door.classList.add('opening');
+    living.classList.add('show');
+    living.scrollLeft=(living.scrollWidth-living.clientWidth)/2;
+    centerV();
+    setTimeout(updArrows,150);
+    mode=visits===0?'first':'again';
+    visits++;
+    try{localStorage.setItem('living_visits',visits);}catch(e){}
+    guide();
+    playWelcome();
+  },550);
 }
 function hit(k){
   if(entered)return;
